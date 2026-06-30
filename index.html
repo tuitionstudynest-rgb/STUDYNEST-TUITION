@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bijak Nest - Aplikasi Tadika Pintar</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="[cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <!-- Lucide Icons -->
+    <script src="[unpkg.com](https://unpkg.com/lucide@latest)"></script>
+    <!-- Google Fonts -->
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap)" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f9ff;
+        }
+        .theme-blue { background-color: #bae6fd; }
+        .theme-green { background-color: #dcfce7; }
+        .theme-yellow { background-color: #fef9c3; }
+        .card-custom {
+            transition: transform 0.2s ease-in-out;
+            border-radius: 20px;
+        }
+        .card-custom:hover {
+            transform: scale(1.03);
+        }
+        .animate-soft {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="p-2 bg-sky-400 rounded-full text-white">
+                <i data-lucide="home"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-sky-600">Bijak Nest</h1>
+        </div>
+        <div class="flex gap-4">
+            <button onclick="toggleLang()" id="langBtn" class="bg-slate-100 px-3 py-1 rounded-full text-sm font-medium border border-slate-200">EN</button>
+            <i data-lucide="bell" class="text-slate-500 cursor-pointer"></i>
+            <i data-lucide="user-circle" class="text-sky-500 cursor-pointer"></i>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto p-6">
+        
+        <!-- Welcome Section -->
+        <header class="mb-8 animate-soft">
+            <h2 id="welcomeText" class="text-3xl font-bold text-slate-800">Selamat Pagi, Ibu! 👋</h2>
+            <p id="subWelcomeText" class="text-slate-500">Lihat aktiviti harian si manja anda hari ini.</p>
+        </header>
+
+        <!-- Quick Actions Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            <div class="card-custom theme-blue p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-sm">
+                <i data-lucide="calendar-check" class="w-10 h-10 text-sky-600 mb-2"></i>
+                <span class="font-bold text-sky-900 label-att">Kehadiran</span>
+            </div>
+            <div class="card-custom theme-green p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-sm">
+                <i data-lucide="message-square" class="w-10 h-10 text-green-600 mb-2"></i>
+                <span class="font-bold text-green-900 label-msg">Mesej Guru</span>
+            </div>
+            <div class="card-custom theme-yellow p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-sm">
+                <i data-lucide="camera" class="w-10 h-10 text-yellow-600 mb-2"></i>
+                <span class="font-bold text-yellow-900 label-photo">Galeri Aktiviti</span>
+            </div>
+            <div class="card-custom bg-pink-100 p-6 flex flex-col items-center justify-center text-center cursor-pointer shadow-sm">
+                <i data-lucide="book-open" class="w-10 h-10 text-pink-600 mb-2"></i>
+                <span class="font-bold text-pink-900 label-report">Laporan Harian</span>
+            </div>
+        </div>
+
+        <!-- Notification / Timeline Section -->
+        <section class="bg-white rounded-[25px] p-6 shadow-sm border border-slate-100 animate-soft">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="timelineTitle" class="text-xl font-bold text-slate-800">Kemas Kini Terkini</h3>
+                <span class="text-sky-500 text-sm font-semibold cursor-pointer label-view-all">Lihat Semua</span>
+            </div>
+
+            <!-- Item 1 -->
+            <div class="flex gap-4 p-4 border-b border-slate-50 items-start">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="utensils" class="text-green-500 w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 label-meal">Waktu Makan (10:30 AM)</h4>
+                    <p class="text-slate-500 text-sm">Adam telah menghabiskan bubur ayam dan buah epal dengan selera.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="flex gap-4 p-4 items-start">
+                <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="pencil" class="text-sky-500 w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 label-art">Aktiviti Mewarna</h4>
+                    <p class="text-slate-500 text-sm">Cikgu Aisyah memuat naik 3 gambar aktiviti seni hari ini.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from "[gstatic.com](https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js)";
+        import { getDatabase, ref, onValue } from "[gstatic.com](https://www.gstatic.com/firebasejs/9.17.1/firebase-database.js)";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBxykCRps08P5lZZZ9EZtd3UiTNlLwyAMc",
+            authDomain: "studynest-tuition.firebaseapp.com",
+            databaseURL: "[studynest-tuition-default-rtdb.asia-southeast1.firebasedatabase.app](https://studynest-tuition-default-rtdb.asia-southeast1.firebasedatabase.app)",
+            projectId: "studynest-tuition",
+            storageBucket: "studynest-tuition.firebasestorage.app",
+            messagingSenderId: "9066700437",
+            appId: "1:9066700437:web:9f280b81970fe409a8059c",
+            measurementId: "G-JCCKYZE47B"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Contoh membaca data dari Firebase
+        const welcomeRef = ref(db, 'settings/welcomeMessage');
+        onValue(welcomeRef, (snapshot) => {
+            const data = snapshot.val();
+            if(data) console.log("Firebase Data:", data);
+        });
+    </script>
+
+    <!-- Language Toggle Script -->
+    <script>
+        lucide.createIcons();
+        
+        let currentLang = 'MS';
+        const content = {
+            'MS': {
+                welcome: "Selamat Pagi, Ibu! 👋",
+                subWelcome: "Lihat aktiviti harian si manja anda hari ini.",
+                att: "Kehadiran",
+                msg: "Mesej Guru",
+                photo: "Galeri Aktiviti",
+                report: "Laporan Harian",
+                timeline: "Kemas Kini Terkini",
+                view: "Lihat Semua",
+                meal: "Waktu Makan",
+                art: "Aktiviti Mewarna"
+            },
+            'EN': {
+                welcome: "Good Morning, Mom! 👋",
+                subWelcome: "Check out your little one's daily activities.",
+                att: "Attendance",
+                msg: "Teacher's Message",
+                photo: "Activity Gallery",
+                report: "Daily Report",
+                timeline: "Latest Updates",
+                view: "View All",
+                meal: "Meal Time",
+                art: "Coloring Activity"
+            }
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'MS' ? 'EN' : 'MS';
+            document.getElementById('langBtn').innerText = currentLang === 'MS' ? 'EN' : 'MS';
+            
+            const c = content[currentLang];
+            document.getElementById('welcomeText').innerText = c.welcome;
+            document.getElementById('subWelcomeText').innerText = c.subWelcome;
+            document.getElementById('timelineTitle').innerText = c.timeline;
+            document.querySelector('.label-att').innerText = c.att;
+            document.querySelector('.label-msg').innerText = c.msg;
+            document.querySelector('.label-photo').innerText = c.photo;
+            document.querySelector('.label-report').innerText = c.report;
+            document.querySelector('.label-view-all').innerText = c.view;
+            document.querySelector('.label-meal').innerText = c.meal + " (10:30 AM)";
+            document.querySelector('.label-art').innerText = c.art;
+        }
+    </script>
+</body>
+</html>
